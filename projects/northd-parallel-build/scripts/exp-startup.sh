@@ -18,8 +18,9 @@ for r in $(seq 1 "$REPS"); do
     ctl resume >/dev/null
     wait_engine_run 600 || die "1º build não terminou"
     first="$(swget $SW_NORTHD),$(swget $SW_LFLOW),$(swget $SW_DPG)"
-    NFL=$(wait_sb_stable 0.2 600) || die "SB não estabilizou"
+    sb_sync 600 || die "SB não sincronizou"
     t_ready=$(( $(now_ms) - ts ))
+    NFL=$(nfl)
     recompute_once
     next="$(swget $SW_LFLOW),$(swget $SW_DPG | cut -d, -f1)"
     echo "$TAG,$r,$t,$NFL,$first,$t_ready,$next,$(hwm_kb),$(rss_kb),$ts" >> "$OUT"

@@ -5,7 +5,8 @@ log() { echo "[$(date +%H:%M:%S)] $*" >&2; }
 
 ctl() { local name=${CTL_NAME:-northd}; ovn-appctl -t "$LAB/$name.ctl" "$@"; }
 
-nfl() { ovn-sbctl --db=unix:$LAB/sb.sock find Logical_Flow 2>/dev/null | grep -c '^_uuid'; }
+nfl() { ovn-sbctl --db=unix:$LAB/sb.sock --bare --columns=_uuid list Logical_Flow 2>/dev/null | grep -c .; }
+sb_sync() { ovn-nbctl --db=unix:$LAB/nb.sock --timeout=${1:-600} --wait=sb sync >/dev/null 2>&1; }
 
 now_ms() { date +%s%3N; }
 
