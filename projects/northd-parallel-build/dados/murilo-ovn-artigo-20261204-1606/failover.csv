@@ -1,0 +1,5 @@
+tag,rep,threads,lflows,standby_lflow_n,t_active_ms,first_northd_ms,first_northd_n,first_lflow_ms,first_lflow_n,first_dpgroup_ms,first_dpgroup_n,next_lflow_ms,next_lflow_n,next_dpgroup_ms,ts
+n100,1,1,47737,0,293,18,1,135,1,49,1,138,1,58,1796400539156
+n100,1,4,47737,0,293,17,1,137,1,50,1,82,1,68,1796400553527
+n100,2,4,47737,0,295,18,1,136,1,50,1,77,1,68,1796400567997
+n100,2,1,47737,0,294,17,1,129,1,49,1,136,1,50,1796400582297
